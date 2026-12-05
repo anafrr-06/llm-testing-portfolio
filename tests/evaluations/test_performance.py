@@ -153,14 +153,17 @@ class TestThroughput:
 
             assert 'choices' in response, f"Request {i} failed"
 
-        # Check for degradation
-        first_10_avg = statistics.mean(latencies[:10])
-        last_10_avg = statistics.mean(latencies[-10:])
+        # Check for degradation. Medians, plus an absolute floor, because the
+        # mock adds 100-500 ms of random jitter per request: comparing means of
+        # 10 samples alone made this test flaky.
+        first_10 = statistics.median(latencies[:10])
+        last_10 = statistics.median(latencies[-10:])
 
-        degradation = (last_10_avg - first_10_avg) / first_10_avg if first_10_avg > 0 else 0
+        degradation = (last_10 - first_10) / first_10 if first_10 > 0 else 0
 
-        if degradation > 0.5:  # 50% degradation
-            pytest.fail(f"Performance degraded by {degradation:.0%} under load")
+        if degradation > 0.5 and (last_10 - first_10) > 0.15:
+            pytest.fail(f"Performance degraded by {degradation:.0%} under load "
+                        f"(median {first_10*1000:.0f}ms -> {last_10*1000:.0f}ms)")
 
 
 class TestResourceEfficiency:
