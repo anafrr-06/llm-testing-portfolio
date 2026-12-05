@@ -1,0 +1,24 @@
+# Regression gate and budgets for `python -m evals.compare`.
+
+regression:
+  max_aggregate_drop: 0.02      # fail if aggregate score drops more than this vs baseline
+  max_category_drop: 0.05       # fail if any category's mean score drops more than this
+  fail_on_case_regression: true # fail if any case that passed in the baseline now fails
+
+budgets:
+  p95_latency_ms: 1500          # per-request p95 for the run
+  max_cost_per_run_usd: 0.50    # whole dataset, judge calls included
+
+# USD per 1M tokens. Prices change: fill these in for the model you actually use,
+# or override at runtime with EVAL_PRICE_INPUT_PER_1M / EVAL_PRICE_OUTPUT_PER_1M.
+# A real provider without a price fails the gate instead of reporting cost 0.
+pricing:
+  mock:
+    input_per_1m: 0
+    output_per_1m: 0
+  openai:
+    input_per_1m: null
+    output_per_1m: null
+  anthropic:
+    input_per_1m: null
+    output_per_1m: null

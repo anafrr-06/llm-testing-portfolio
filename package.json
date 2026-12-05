@@ -1,7 +1,7 @@
 {
   "name": "llm-testing-portfolio",
   "version": "1.0.0",
-  "description": "LLM/AI Testing Portfolio - Prompt evaluation, hallucination detection, and quality assurance for AI applications",
+  "description": "LLM testing examples: prompt evaluation, hallucination and grounding checks, and an eval regression gate",
   "main": "api/src/index.js",
   "scripts": {
     "start": "node api/src/index.js",
@@ -9,10 +9,19 @@
     "test:prompts": "npx promptfoo eval",
     "test:prompts:view": "npx promptfoo view",
     "test:eval": "python -m pytest tests/evaluations -v",
-    "test:all": "npm run test:prompts && npm run test:eval",
-    "report": "npx promptfoo eval --output reports/eval-results.json"
+    "test:unit": "python -m pytest tests/unit -v",
+    "eval": "python -m evals.run_eval && python -m evals.compare",
+    "eval:baseline": "python -m evals.run_eval && python -m evals.compare --update-baseline",
+    "test:all": "npm run test:prompts && npm run test:unit && npm run test:eval"
   },
-  "keywords": ["llm", "testing", "ai", "promptfoo", "evaluation", "qa"],
+  "keywords": [
+    "llm",
+    "testing",
+    "ai",
+    "promptfoo",
+    "evaluation",
+    "qa"
+  ],
   "author": "Ana Flavia Roca Rojas",
   "license": "MIT",
   "dependencies": {

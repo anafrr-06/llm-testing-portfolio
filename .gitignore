@@ -8,3 +8,6 @@ reports/*.json
 reports/*.html
 .promptfoo/
 .DS_Store
+.venv/
+venv/
+evals/results/

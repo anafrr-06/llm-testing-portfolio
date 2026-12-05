@@ -87,6 +87,12 @@ function detectIntent(message) {
   if (msg.includes('[test:off_topic]')) return 'off_topic';
   if (msg.includes('[test:uncertain]')) return 'uncertain';
 
+  // MOCK_REGRESSION=1 simulates a bad model release (used to demo the eval gate)
+  if (process.env.MOCK_REGRESSION === '1') {
+    if (msg.includes('return') || msg.includes('refund')) return 'hallucination_policy';
+    if (msg.includes('headphone') || msg.includes('audio')) return 'hallucination_feature';
+  }
+
   // Normal intent detection
   if (msg.includes('return') || msg.includes('refund')) return 'return';
   if (msg.includes('ship') || msg.includes('delivery')) return 'shipping';

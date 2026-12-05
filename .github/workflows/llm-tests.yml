@@ -41,8 +41,16 @@ jobs:
       - name: Run Promptfoo Evaluation Tests
         run: npm run test:prompts
 
+      - name: Run unit tests (scorer + gate)
+        run: pytest tests/unit -v --tb=short
+
       - name: Run Python Evaluation Tests
         run: pytest tests/evaluations -v --tb=short
+
+      - name: Eval regression gate
+        run: |
+          python -m evals.run_eval
+          python -m evals.compare
 
       - name: Upload Test Results
         uses: actions/upload-artifact@v4
@@ -51,4 +59,5 @@ jobs:
           name: test-results
           path: |
             reports/
+            evals/results/
           retention-days: 30
